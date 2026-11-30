@@ -26,6 +26,11 @@ Nanobrowser is an open-source AI agent that works in your own browser. Tell it a
 
 ❤️ Support the project by [sponsoring us](https://github.com/sponsors/alexchenzl). Every contribution helps keep Nanobrowser free and open source.
 
+## ⏰ Scheduled tasks (NahaLabs fork)
+
+This copy adds **Settings → Scheduled tasks**. Save a task, pick once, every few minutes, daily, weekdays or chosen days, and Nanobrowser starts it by itself in a background tab, in Ask or Auto mode. Ask mode still stops before it submits, sends or deletes anything and shows a notification. Chrome must be open; a run missed while Chrome was closed starts once when Chrome opens. Nothing else in Nanobrowser is changed. Code: `src/store/schedules.ts`, `src/extension/scheduler.ts`, `src/options/SchedulesSection.tsx`. Check it end to end in real Chrome with `node fixtures/schedules-e2e.mjs` after `pnpm build` and `pnpm install-chrome`.
+
+
 ## 🔥 Why Nanobrowser?
 
 - **Free.** No subscription and no hidden costs. Use your own API key or a local model, and pay only for what you use.
