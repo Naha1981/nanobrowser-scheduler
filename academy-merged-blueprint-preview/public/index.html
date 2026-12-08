@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NahaLabs AI Academy - practical AI for South African business</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<style>
+:root{--green:#355241;--gold:#C8AE82;--bg:#f7f5ef;--card:#ffffff;--ink:#22302a;--ink2:#5c6b62;--line:#e5e1d6;--r:18px}
+html.dark{--bg:#151a17;--card:#1e2420;--ink:#e9ece9;--ink2:#a4b0a8;--line:#2c342f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+button{font:inherit;cursor:pointer;border:none}
+input,textarea,select{font:inherit;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+header img{height:34px;width:auto}
+.spacer{flex:1}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px}
+.btn.ghost{background:var(--card);color:var(--green);border:1px solid var(--line)}
+.btn.gold{background:var(--gold);color:#22302a}
+.btn.small{padding:8px 16px;font-size:13.5px}
+.btn.danger{background:#a33;color:#fff}
+.iconbtn{background:var(--card);border:1px solid var(--line);border-radius:999px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:22px 16px 90px}
+.hero{text-align:center;padding:36px 8px 10px}
+.chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:16px}
+h1{font-size:30px;line-height:1.25;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--green)}
+h2{font-size:22px;margin:0 0 6px}
+h3{font-size:16.5px;margin:0 0 4px}
+.sub{color:var(--ink2);margin:12px auto 20px;max-width:560px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0}
+.lesson{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.lesson:first-of-type{border-top:none}
+.lesson .dot{flex:0 0 26px;height:26px;border-radius:999px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent;margin-top:2px;cursor:pointer;background:none}
+.lesson .dot.done{background:var(--green);border-color:var(--green);color:#fff}
+.lesson .t{flex:1}
+.lesson small{color:var(--ink2)}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.tabs button{flex:1;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink2);font-weight:600}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.modalbg{position:fixed;inset:0;background:rgba(20,26,23,.5);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modalbg.on{display:flex}
+.modal{background:var(--bg);border-radius:22px;padding:22px;max-width:420px;width:100%;max-height:88vh;overflow:auto}
+.modal h2{margin-bottom:8px}
+.modal .x{float:right;background:none;font-size:18px;color:var(--ink2)}
+.msg{font-size:14px;color:var(--green);margin-top:10px;min-height:20px}
+.post{border-top:1px solid var(--line);padding:12px 0}
+.post .who{font-weight:600;font-size:14px}
+.post .when{color:var(--ink2);font-size:12.5px}
+.post .txt{margin-top:4px;font-size:14.5px;white-space:pre-wrap}
+footer{border-top:1px solid var(--line);padding:26px 16px 40px;color:var(--ink2);font-size:13.5px;text-align:center}
+footer b{color:var(--ink)}
+.lessonbody{white-space:pre-wrap;font-size:15px;margin-top:8px}
+.video{display:block;margin-top:10px}
+.filelink{display:inline-block;margin-top:10px;font-size:14px;color:var(--green);font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;display:none;z-index:30}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1;min-width:140px}
+.hidden{display:none!important}
+.memberline{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.memberline small{color:var(--ink2)}
+@media (max-width:480px){h1{font-size:26px}.wrap{padding:16px 12px 90px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="/assets/logo.svg" alt="NahaLabs" id="logo">
+  <span class="spacer"></span>
+  <button class="pill hidden" id="adminpill" onclick="go('admin');renderAdmin()">Admin</button>
+  <button class="pill" id="authbtn" onclick="openAuth()">Sign in</button>
+  <button class="iconbtn" id="darkbtn" aria-label="Toggle dark mode">&#9790;</button>
+</header>
+
+<!-- HOME -->
+<section id="s-home" class="wrap">
+  <div class="hero">
+    <span class="chip">NahaLabs AI Academy</span>
+    <h1>Practical AI for <em>South African business</em>, learned by doing</h1>
+    <p class="sub">A free learning space from NahaLabs. Bring your own work problems, practise on safe fictional data, and leave with one real task done with AI - with you approving every step.</p>
+    <button class="btn gold" onclick="openCourses()">Start learning free</button>
+  </div>
+  <div class="card">
+    <h3>How it works</h3>
+    <div class="lesson"><div class="dot" style="border-color:var(--gold);color:var(--gold)">1</div><div class="t"><b>Discover</b><br><small>Tell us what your business sells and where time and money leak. You get a personal starting point.</small></div></div>
+    <div class="lesson"><div class="dot" style="border-color:var(--gold);color:var(--gold)">2</div><div class="t"><b>Practise</b><br><small>Draft a customer reply, a quote follow-up and an invoice reminder with an AI assistant, on fictional data. See what AI gets wrong.</small></div></div>
+    <div class="lesson"><div class="dot" style="border-color:var(--gold);color:var(--gold)">3</div><div class="t"><b>Apply</b><br><small>Do one real low-risk task in your business to the end. You approve every message before it goes out.</small></div></div>
+    <div class="lesson"><div class="dot" style="border-color:var(--gold);color:var(--gold)">4</div><div class="t"><b>Protect</b><br><small>Set your Safe AI Usage Policy: what data never goes into AI, who approves, POPIA basics.</small></div></div>
+  </div>
+  <div class="card">
+    <h3>Your first module</h3>
+    <p style="font-size:15px;color:var(--ink2)">Module 0 - Run your department like a business. Every employee runs their department like a small business, with AI as their staff. Customers, costs, results - and one number to improve.</p>
+    <button class="btn ghost small" style="margin-top:10px" onclick="openCourses()">Open the lessons</button>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="s-dash" class="wrap hidden">
+  <h2 id="dash-hi">Hi</h2>
+  <p class="sub" id="dash-mail" style="margin:0 0 6px"></p>
+  <div class="tabs">
+    <button id="tab-courses" class="on" onclick="showTab('courses')">Courses</button>
+    <button id="tab-community" onclick="showTab('community')">Community</button>
+    <button id="tab-account" onclick="showTab('account')">Account</button>
+  </div>
+  <div id="tabpane-courses"></div>
+  <div id="tabpane-community" class="hidden"></div>
+  <div id="tabpane-account" class="hidden">
+    <div class="card">
+      <h3>Your data (POPIA)</h3>
+      <p style="font-size:14.5px;color:var(--ink2)">We store your name, email, lesson progress and community posts, only to run the Academy. We never sell your data and never use it to train models. Lesson practice happens on fictional data. You can delete your account and everything in it below, at any time.</p>
+      <button class="btn danger small" style="margin-top:12px" onclick="deleteAccount()">Delete my account and data</button>
+      <button class="btn ghost small" style="margin-top:12px;margin-left:8px" onclick="logout()">Sign out</button>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="s-admin" class="wrap hidden">
+  <h2>Academy admin</h2>
+  <p class="sub" style="margin:0">Add lessons, videos, files and members.</p>
+  <div class="card">
+    <h3 id="lessonform-h">Add a lesson</h3>
+    <input type="hidden" id="lf-id">
+    <div class="row"><input id="lf-course" placeholder="Course, e.g. Module 0 - Run your department like a business"><input id="lf-sort" type="number" placeholder="Order (1, 2, 3...)"></div>
+    <div style="height:8px"></div>
+    <input id="lf-title" placeholder="Lesson title">
+    <div style="height:8px"></div>
+    <textarea id="lf-body" placeholder="Lesson content (plain text)"></textarea>
+    <div style="height:8px"></div>
+    <div class="row"><input id="lf-video" placeholder="Video link (optional)"><input id="lf-file" placeholder="File link (optional)"></div>
+    <div style="height:12px"></div>
+    <button class="btn small" onclick="saveLesson()">Save lesson</button>
+    <span class="msg" id="lf-msg"></span>
+  </div>
+  <div class="card">
+    <h3>Lessons</h3>
+    <div id="admin-lessons"></div>
+  </div>
+  <div class="card">
+    <h3>Members</h3>
+    <div id="admin-members"></div>
+  </div>
+</section>
+
+<footer>
+  <img src="/assets/logo.svg" alt="NahaLabs" style="height:30px;margin-bottom:10px">
+  <div><b>NahaLabs</b> - Intelligent Systems Engineering</div>
+  <div>nahalabs.co.za &nbsp;|&nbsp; ai-solutions@nahalabs.co.za</div>
+  <div style="margin-top:6px">Thabiso Naha, Co-Founder</div>
+  <div style="margin-top:10px;max-width:520px;margin-left:auto;margin-right:auto">POPIA: we collect only your name, email, progress and posts to run this Academy. Never sold, never used to train models. Ask us anything or request deletion at ai-solutions@nahalabs.co.za.</div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modalbg" id="m-auth">
+  <div class="modal">
+    <button class="x" onclick="closeM('m-auth')">&#10005;</button>
+    <h2>Your account</h2>
+    <div id="au-step1">
+      <p style="font-size:14px;color:var(--ink2);margin-bottom:12px">Register or sign in with your email - we send you a 6-digit code. No password, free forever.</p>
+      <input id="au-name" placeholder="Your name (first time)" style="margin-bottom:8px">
+      <input id="au-email" type="email" placeholder="you@example.co.za">
+      <button class="btn" style="width:100%;margin-top:12px" onclick="authStart()">Send my sign-in code</button>
+    </div>
+    <div id="au-step2" class="hidden">
+      <p style="font-size:14px;color:var(--ink2);margin-bottom:12px">Enter the 6-digit code we emailed you. It works for 10 minutes.</p>
+      <input id="au-code" inputmode="numeric" placeholder="6-digit code">
+      <button class="btn" style="width:100%;margin-top:12px" onclick="authVerify()">Sign in</button>
+    </div>
+    <div class="msg" id="au-msg"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let ME=null,CONTENT=null,POSTS=[];
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+function openM(id){$(id).classList.add('on')}
+function closeM(id){$(id).classList.remove('on')}
+function go(id){['s-home','s-dash','s-admin'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0)}
+$('darkbtn').onclick=()=>{document.documentElement.classList.toggle('dark');localStorage.setItem('na_dark',document.documentElement.classList.contains('dark')?'1':'')};
+if(localStorage.getItem('na_dark'))document.documentElement.classList.add('dark');
+
+async function refreshMe(){try{const r=await fetch('/api/me');const d=await r.json();ME=d.ok?d:null}catch(e){ME=null}
+  $('authbtn').textContent=ME?'My learning':'Sign in';
+  $('adminpill').classList.toggle('hidden',!(ME&&ME.admin));
+  if(ME){await loadContent();renderDash();go('s-dash')}else{go('s-home')}}
+async function openCourses(){await loadContent();renderDash();go('s-dash')}
+
+function openAuth(){if(ME){go('s-dash');return}$('au-step1').classList.remove('hidden');$('au-step2').classList.add('hidden');$('au-msg').textContent='';openM('m-auth')}
+async function authStart(){const email=$('au-email').value.trim();if(!email)return toast('Enter your email');
+  $('au-msg').textContent='Sending your code...';
+  try{const r=await fetch('/api/auth/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email})});const d=await r.json();
+  if(!d.ok){$('au-msg').textContent=d.throttled?'Too many tries - wait a bit and try again':'Could not send the code - try again';return}
+  $('au-step1').classList.add('hidden');$('au-step2').classList.remove('hidden');$('au-msg').textContent='Code sent - check your email'}catch(e){$('au-msg').textContent='Could not send the code - try again'}}
+async function authVerify(){const email=$('au-email').value.trim(),code=$('au-code').value.trim(),name=$('au-name').value.trim();
+  $('au-msg').textContent='Checking...';
+  try{const r=await fetch('/api/auth/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,code,name})});const d=await r.json();
+  if(!d.ok){$('au-msg').textContent='That code did not work - check it and try again';return}
+  closeM('m-auth');toast('Welcome');await refreshMe()}catch(e){$('au-msg').textContent='Could not sign in - try again'}}
+async function logout(){await fetch('/api/auth/logout',{method:'POST'});ME=null;CONTENT=null;await refreshMe();toast('Signed out')}
+
+function gp(){try{return JSON.parse(localStorage.getItem('na_guest_prog')||'[]')}catch(e){return[]}}
+async function loadContent(){const r=await fetch('/api/content');const d=await r.json();CONTENT=d.ok?d:{lessons:[],progress:[]};if(d.ok&&d.guest)CONTENT.progress=gp()}
+function courses(){const m={};(CONTENT?CONTENT.lessons:[]).forEach(l=>{(m[l.course]=m[l.course]||[]).push(l)});return m}
+function renderDash(){$('dash-hi').textContent=ME?'Hi'+(ME.name?' '+ME.name:''):'Welcome';
+  $('dash-mail').innerHTML=ME?esc(ME.email):'You are browsing without an account. <a href="#" onclick="openAuth();return false">Sign in</a> to save your progress and join the community.';
+  document.querySelectorAll('#tabpane-account .btn').forEach(b=>{b.style.display=ME?'':'none'});
+  const cs=courses(),done=new Set(CONTENT?CONTENT.progress:[]);
+  let h='';
+  Object.keys(cs).forEach(c=>{const ls=cs[c];const dn=ls.filter(l=>done.has(l.id)).length;
+    h+='<div class="card"><h3>'+esc(c)+'</h3><small style="color:var(--ink2)">'+dn+' of '+ls.length+' lessons done</small>';
+    ls.forEach(l=>{h+='<div class="lesson"><button class="dot'+(done.has(l.id)?' done':'')+'" onclick="toggleLesson(\''+l.id+'\',this)">&#10003;</button><div class="t"><b>'+esc(l.title)+'</b>'+(l.body?'<div class="lessonbody hidden" id="lb-'+l.id+'">'+esc(l.body)+(l.video_url?'<a class="video" href="'+esc(l.video_url)+'" target="_blank" rel="noopener">Watch the video</a>':'')+(l.file_url?'<a class="filelink" href="'+esc(l.file_url)+'" target="_blank" rel="noopener">Download the file</a>':'')+'</div>':'')+'<br><a href="#" onclick="event.preventDefault;toggleBody(\''+l.id+'\')" style="font-size:13px;color:var(--green);font-weight:600">'+(l.body?'Read the lesson':'')+'</a></div></div>'});
+    h+='</div>'});
+  $('tabpane-courses').innerHTML=h||'<div class="card">Lessons are on their way - check back soon.</div>';
+  renderCommunity()}
+function toggleBody(id){const e=$('lb-'+id);if(e)e.classList.toggle('hidden')}
+async function toggleLesson(id,btn){const done=btn.classList.toggle('done');
+  if(!ME){const g=gp();const i=g.indexOf(id);if(done&&i<0)g.push(id);if(!done&&i>=0)g.splice(i,1);localStorage.setItem('na_guest_prog',JSON.stringify(g));if(CONTENT)CONTENT.progress=g;const card=btn.closest('.card');if(card){const dots=card.querySelectorAll('.lesson .dot');let d=0;dots.forEach(b=>{if(b.classList.contains('done'))d++});const sm=card.querySelector('small');if(sm)sm.textContent=d+' of '+dots.length+' lessons done'}return}
+  await fetch('/api/progress',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lessonId:id,undo:!done})});
+  if(CONTENT){const i=CONTENT.progress.indexOf(id);if(done&&i<0)CONTENT.progress.push(id);if(!done&&i>=0)CONTENT.progress.splice(i,1)}
+  const card=btn.closest('.card');if(card){const dots=card.querySelectorAll('.lesson .dot');let d=0;dots.forEach(b=>{if(b.classList.contains('done'))d++});const sm=card.querySelector('small');if(sm)sm.textContent=d+' of '+dots.length+' lessons done'}}
+function showTab(t){['courses','community','account'].forEach(x=>{$('tab-'+x).classList.toggle('on',x===t);$('tabpane-'+x).classList.toggle('hidden',x!==t)});
+  if(t==='community')loadPosts()}
+function renderCommunity(){const cs=courses();let h='<div class="card"><h3>Community</h3><p style="font-size:14px;color:var(--ink2)">Questions, wins and lessons from learners. Be kind, share what worked.</p>';
+  h+='<select id="post-course">';Object.keys(cs).forEach(c=>{h+='<option>'+esc(c)+'</option>'});h+='</select><div style="height:8px"></div><textarea id="post-body" placeholder="Share a question or a win..."></textarea><button class="btn small" style="margin-top:10px" onclick="addPost()">Post</button></div><div id="posts"></div>';
+  $('tabpane-community').innerHTML=h}
+async function loadPosts(){const sel=$('post-course');if(!sel)return;const c=sel.value;const r=await fetch('/api/posts?course='+encodeURIComponent(c));const d=await r.json();POSTS=d.ok?d.posts:[];
+  $('posts').innerHTML=POSTS.map(p=>'<div class="card post"><span class="who">'+esc(p.name)+'</span> <span class="when">'+new Date(p.ts).toLocaleString()+'</span><div class="txt">'+esc(p.body)+'</div></div>').join('')||'<div class="card">No posts yet - start the conversation.</div>'}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='post-course')loadPosts()});
+async function addPost(){const course=$('post-course').value,body=$('post-body').value.trim();if(!body)return toast('Write something first');if(!ME){openAuth();toast('Sign in to post. Reading is open to everyone');return}
+  const r=await fetch('/api/posts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({course,body})});const d=await r.json();
+  if(d.ok){$('post-body').value='';loadPosts();toast('Posted')}else toast('Could not post - try again')}
+async function deleteAccount(){if(!confirm('Delete your account and all your Academy data? This cannot be undone.'))return;
+  await fetch('/api/account/delete',{method:'POST'});ME=null;CONTENT=null;await refreshMe();toast('Account deleted')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+// ---- admin ----
+async function saveLesson(){const d={id:$('lf-id').value||undefined,course:$('lf-course').value.trim(),title:$('lf-title').value.trim(),body:$('lf-body').value,videoUrl:$('lf-video').value.trim(),fileUrl:$('lf-file').value.trim(),sort:Number($('lf-sort').value)||0};
+  if(!d.course||!d.title)return toast('Course and title are needed');
+  const r=await fetch('/api/admin/lesson',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const res=await r.json();
+  if(res.ok){$('lf-msg').textContent='Saved';['lf-id','lf-title','lf-body','lf-video','lf-file','lf-sort'].forEach(i=>$(i).value='');await loadContent();renderAdmin()}else $('lf-msg').textContent='Could not save'}
+async function renderAdmin(){await loadContent();
+  const cs=courses();let h='';Object.keys(cs).forEach(c=>{cs[c].forEach(l=>{h+='<div class="memberline"><div style="flex:1"><b>'+esc(l.title)+'</b><br><small>'+esc(l.course)+'</small></div><button class="btn ghost small" onclick="editLesson(\''+l.id+'\')">Edit</button><button class="btn danger small" onclick="delLesson(\''+l.id+'\')">Delete</button></div>'})});
+  $('admin-lessons').innerHTML=h||'No lessons yet';
+  const r=await fetch('/api/admin/members');const d=await r.json();
+  $('admin-members').innerHTML=(d.ok?d.members:[]).map(m=>'<div class="memberline"><div style="flex:1"><b>'+esc(m.name||m.email)+'</b><br><small>'+esc(m.email)+' - '+m.done+' lessons done</small></div></div>').join('')||'No members yet'}
+function editLesson(id){const l=(CONTENT.lessons||[]).find(x=>x.id===id);if(!l)return;
+  $('lf-id').value=l.id;$('lf-course').value=l.course;$('lf-title').value=l.title;$('lf-body').value=l.body||'';$('lf-video').value=l.video_url||'';$('lf-file').value=l.file_url||'';$('lf-sort').value=l.sort||0;
+  $('lessonform-h').textContent='Edit lesson';window.scrollTo(0,0)}
+async function delLesson(id){if(!confirm('Delete this lesson?'))return;await fetch('/api/admin/lesson/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id})});await loadContent();renderAdmin()}
+go('s-home');
+(async function(){await refreshMe();if(ME&&location.hash==='#admin'){go('s-admin');renderAdmin()}})();
+</script>
+</body>
+</html>
