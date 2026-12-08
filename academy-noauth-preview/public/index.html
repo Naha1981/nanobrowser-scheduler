@@ -203,7 +203,8 @@ async function authVerify(){const email=$('au-email').value.trim(),code=$('au-co
   closeM('m-auth');toast('Welcome');await refreshMe()}catch(e){$('au-msg').textContent='Could not sign in - try again'}}
 async function logout(){await fetch('/api/auth/logout',{method:'POST'});ME=null;CONTENT=null;await refreshMe();toast('Signed out')}
 
-async function loadContent(){const r=await fetch('/api/content');const d=await r.json();CONTENT=d.ok?d:{lessons:[],progress:[]}}
+function gp(){try{return JSON.parse(localStorage.getItem('na_guest_prog')||'[]')}catch(e){return[]}}
+async function loadContent(){const r=await fetch('/api/content');const d=await r.json();CONTENT=d.ok?d:{lessons:[],progress:[]};if(d.ok&&d.guest)CONTENT.progress=gp()}
 function courses(){const m={};(CONTENT?CONTENT.lessons:[]).forEach(l=>{(m[l.course]=m[l.course]||[]).push(l)});return m}
 function renderDash(){$('dash-hi').textContent=ME?'Hi'+(ME.name?' '+ME.name:''):'Welcome';
   $('dash-mail').innerHTML=ME?esc(ME.email):'You are browsing without an account. <a href="#" onclick="openAuth();return false">Sign in</a> to save your progress and join the community.';
@@ -217,19 +218,20 @@ function renderDash(){$('dash-hi').textContent=ME?'Hi'+(ME.name?' '+ME.name:''):
   $('tabpane-courses').innerHTML=h||'<div class="card">Lessons are on their way - check back soon.</div>';
   renderCommunity()}
 function toggleBody(id){const e=$('lb-'+id);if(e)e.classList.toggle('hidden')}
-async function toggleLesson(id,btn){if(!ME){openAuth();toast('Sign in to save your progress');return}const done=btn.classList.toggle('done');
+async function toggleLesson(id,btn){const done=btn.classList.toggle('done');
+  if(!ME){const g=gp();const i=g.indexOf(id);if(done&&i<0)g.push(id);if(!done&&i>=0)g.splice(i,1);localStorage.setItem('na_guest_prog',JSON.stringify(g));if(CONTENT)CONTENT.progress=g;const card=btn.closest('.card');if(card){const dots=card.querySelectorAll('.lesson .dot');let d=0;dots.forEach(b=>{if(b.classList.contains('done'))d++});const sm=card.querySelector('small');if(sm)sm.textContent=d+' of '+dots.length+' lessons done'}return}
   await fetch('/api/progress',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lessonId:id,undo:!done})});
   if(CONTENT){const i=CONTENT.progress.indexOf(id);if(done&&i<0)CONTENT.progress.push(id);if(!done&&i>=0)CONTENT.progress.splice(i,1)}
   const card=btn.closest('.card');if(card){const dots=card.querySelectorAll('.lesson .dot');let d=0;dots.forEach(b=>{if(b.classList.contains('done'))d++});const sm=card.querySelector('small');if(sm)sm.textContent=d+' of '+dots.length+' lessons done'}}
 function showTab(t){['courses','community','account'].forEach(x=>{$('tab-'+x).classList.toggle('on',x===t);$('tabpane-'+x).classList.toggle('hidden',x!==t)});
   if(t==='community')loadPosts()}
-function renderCommunity(){if(!ME){$('tabpane-community').innerHTML='<div class="card"><h3>Community</h3><p style="font-size:14px;color:var(--ink2)">Sign in with your email to read and post in the community.</p><button class="btn small" onclick="openAuth()">Sign in</button></div>';return}const cs=courses();let h='<div class="card"><h3>Community</h3><p style="font-size:14px;color:var(--ink2)">Questions, wins and lessons from learners. Be kind, share what worked.</p>';
+function renderCommunity(){const cs=courses();let h='<div class="card"><h3>Community</h3><p style="font-size:14px;color:var(--ink2)">Questions, wins and lessons from learners. Be kind, share what worked.</p>';
   h+='<select id="post-course">';Object.keys(cs).forEach(c=>{h+='<option>'+esc(c)+'</option>'});h+='</select><div style="height:8px"></div><textarea id="post-body" placeholder="Share a question or a win..."></textarea><button class="btn small" style="margin-top:10px" onclick="addPost()">Post</button></div><div id="posts"></div>';
   $('tabpane-community').innerHTML=h}
 async function loadPosts(){const sel=$('post-course');if(!sel)return;const c=sel.value;const r=await fetch('/api/posts?course='+encodeURIComponent(c));const d=await r.json();POSTS=d.ok?d.posts:[];
   $('posts').innerHTML=POSTS.map(p=>'<div class="card post"><span class="who">'+esc(p.name)+'</span> <span class="when">'+new Date(p.ts).toLocaleString()+'</span><div class="txt">'+esc(p.body)+'</div></div>').join('')||'<div class="card">No posts yet - start the conversation.</div>'}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='post-course')loadPosts()});
-async function addPost(){const course=$('post-course').value,body=$('post-body').value.trim();if(!body)return toast('Write something first');
+async function addPost(){const course=$('post-course').value,body=$('post-body').value.trim();if(!body)return toast('Write something first');if(!ME){openAuth();toast('Sign in to post. Reading is open to everyone');return}
   const r=await fetch('/api/posts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({course,body})});const d=await r.json();
   if(d.ok){$('post-body').value='';loadPosts();toast('Posted')}else toast('Could not post - try again')}
 async function deleteAccount(){if(!confirm('Delete your account and all your Academy data? This cannot be undone.'))return;

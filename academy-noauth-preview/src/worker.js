@@ -149,10 +149,8 @@ var worker_default = {
         return json({ ok: true });
       }
       if (url.pathname === "/api/posts" && request.method === "GET") {
-        const email = await me(request, env);
-        if (!email) return json({ ok: false }, 401);
         const course = String(url.searchParams.get("course") || "").slice(0, 120);
-        const rows = await env.WALL.prepare("SELECT id, email, name, body, ts FROM academy_posts WHERE course = ? ORDER BY ts DESC LIMIT 100").bind(course).all();
+        const rows = await env.WALL.prepare("SELECT id, name, body, ts FROM academy_posts WHERE course = ? ORDER BY ts DESC LIMIT 100").bind(course).all();
         return json({ ok: true, posts: rows.results || [] });
       }
       if (url.pathname === "/api/posts" && request.method === "POST") {
