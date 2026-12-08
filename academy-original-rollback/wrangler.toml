@@ -1,0 +1,10 @@
+name = "nahalabs-academy"
+main = "src/worker.js"
+compatibility_date = "2025-10-01"
+[assets]
+directory = "./public"
+binding = "ASSETS"
+[[d1_databases]]
+binding = "WALL"
+database_name = "academy"
+database_id = "1f76f498-ee67-4d85-8245-ed5615668c52"
