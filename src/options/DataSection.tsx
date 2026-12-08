@@ -1,4 +1,4 @@
-// Settings → Data: the Privacy choices, how much is stored, where to delete one conversation, the conversations the old Nanobrowser left
+// Settings → Data: the Privacy choices, how much is stored, where to delete one conversation, the conversations the old Naha-browser left
 // (export or delete), and Delete everything, which the worker carries out so that running tasks stop first.
 import { useEffect, useState } from 'react';
 import { Button, Notice } from '@src/ui/components';

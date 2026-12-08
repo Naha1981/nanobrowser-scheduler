@@ -1,5 +1,5 @@
 <h1 align="center">
-    <img src="https://github.com/user-attachments/assets/294f9cdc-38ba-4cdc-beff-82fe78c9a023" width="100%" alt="Nanobrowser" /><br>
+    <img src="https://github.com/user-attachments/assets/294f9cdc-38ba-4cdc-beff-82fe78c9a023" width="100%" alt="Naha-browser" /><br>
 </h1>
 
 <div align="center">
@@ -16,22 +16,22 @@
 
 [deepwiki-badge]: https://img.shields.io/badge/DeepWiki-1E293B?style=for-the-badge&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAC8AAAAvCAMAAABE%2BWOeAAAAY1BMVEX%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2BDm4mgAAAAIXRSTlMA%2FwAAL%2BkAAGbYIwAA0xpL8fgUwceTXOO2qqCKggVxOgugMgR1AAABkElEQVR42uWW2ZasIAxF5ahgyeiEs9b%2Ff2XrtRzK6xKfu%2FOIGyTJSYLn7UY5wL3H5sNmlYZ4Rguo2hBiGgHqpinSdqJnC7veuYNjkGSzPAK7xVmQJeRgSaX8u6vHJTmZTO8CE4Rn%2FhXTX8OLB3w4sjWREOdsXPCkwJIZrnNSB9%2BiuuITDS4Y4npOZNlSOPhJeKMKivVDqdmudJpW5Mq%2BNJLpXYW%2B6hLisrDo6S7%2BtDHbTbKiLq92WHwVV76sTiUGvNsLPjo67cGLJu9elnE6%2F7Bx8VNq3kXHP2v%2B%2Fxo%2F8%2FOpWwyon7l5j%2B2ZR%2BXkGfSItRBT6eAFgipJ6njRCgaHv1CFWdpJOsUT2tzygN3i8Rq0rcxd%2FAXT0qkHksUfVdO%2BMG75DD270zORg43kKkNTqIM8r%2Fhu9hqRXPrdeKywK776dxyFmtpwaSl31KPRWLPSW%2BBBPxG7DOnf6p8X82g4FV9p2f10VI05dpoUrunLx3zTYfBkZvOPVqR2DNO9ZtI2Md0bjx8QFL3%2F5DFwcMN58R%2BkZhV56KabXwAAAABJRU5ErkJggg%3D%3D
 
-## 🌐 Nanobrowser
+## 🌐 Naha-browser
 
-Nanobrowser is an open-source AI agent that works in your own browser. Tell it a task in the side panel; it reads the pages, clicks, types and moves between tabs to get it done, and it asks you before it submits, sends, deletes or uploads anything.
+Naha-browser is an open-source AI agent that works in your own browser. Tell it a task in the side panel; it reads the pages, clicks, types and moves between tabs to get it done, and it asks you before it submits, sends, deletes or uploads anything.
 
-⬇️ Get [Nanobrowser from the Chrome Web Store](https://chromewebstore.google.com/detail/nanobrowser/imbddededgmcgfhfpcjmijokokekbkal) for free
+⬇️ Get [Naha-browser from the Chrome Web Store](https://chromewebstore.google.com/detail/nanobrowser/imbddededgmcgfhfpcjmijokokekbkal) for free
 
 👏 Join the community on [Discord](https://discord.gg/NN3ABHggMK) | [X](https://x.com/nanobrowser_ai)
 
-❤️ Support the project by [sponsoring us](https://github.com/sponsors/alexchenzl). Every contribution helps keep Nanobrowser free and open source.
+❤️ Support the project by [sponsoring us](https://github.com/sponsors/alexchenzl). Every contribution helps keep Naha-browser free and open source.
 
 ## ⏰ Scheduled tasks (NahaLabs fork)
 
-This copy adds **Settings → Scheduled tasks**. Save a task, pick once, every few minutes, daily, weekdays or chosen days, and Nanobrowser starts it by itself in a background tab, in Ask or Auto mode. Ask mode still stops before it submits, sends or deletes anything and shows a notification. Chrome must be open; a run missed while Chrome was closed starts once when Chrome opens. Nothing else in Nanobrowser is changed. Code: `src/store/schedules.ts`, `src/extension/scheduler.ts`, `src/options/SchedulesSection.tsx`. Check it end to end in real Chrome with `node fixtures/schedules-e2e.mjs` after `pnpm build` and `pnpm install-chrome`.
+This copy adds **Settings → Scheduled tasks**. Save a task, pick once, every few minutes, daily, weekdays or chosen days, and Naha-browser starts it by itself in a background tab, in Ask or Auto mode. Ask mode still stops before it submits, sends or deletes anything and shows a notification. Chrome must be open; a run missed while Chrome was closed starts once when Chrome opens. Nothing else in Naha-browser is changed. Code: `src/store/schedules.ts`, `src/extension/scheduler.ts`, `src/options/SchedulesSection.tsx`. Check it end to end in real Chrome with `node fixtures/schedules-e2e.mjs` after `pnpm build` and `pnpm install-chrome`.
 
 
-## 🔥 Why Nanobrowser?
+## 🔥 Why Naha-browser?
 
 - **Free.** No subscription and no hidden costs. Use your own API key or a local model, and pay only for what you use.
 - **Private.** Everything runs in your browser. Your keys stay in the browser and go only to their own provider. Pages go only to the model you choose. A daily count of users and usage counts are sent without an ID and never include your pages or sites; see [PRIVACY.md](PRIVACY.md).
@@ -56,7 +56,7 @@ This copy adds **Settings → Scheduled tasks**. Save a task, pick once, every f
 ## 🌐 Browser Support
 
 - **Supported:** Chrome and Edge.
-- **Not supported:** Firefox, Safari, and other Chromium-based browsers (Opera, Arc, Brave and others). Nanobrowser may work in them, but they are not tested.
+- **Not supported:** Firefox, Safari, and other Chromium-based browsers (Opera, Arc, Brave and others). Naha-browser may work in them, but they are not tested.
 
 ## 🛡️ You decide what the agent may do
 
@@ -104,7 +104,7 @@ You can also set a site to **Allow** (go ahead in both modes), **Ask** (ask in b
 
 2. **Set it up:** the welcome page opens and helps you connect a cloud provider or a local model. You can also do it later in Settings → Providers.
 
-3. **Use it:** click the Nanobrowser icon in the toolbar, or press `Alt+Shift+N`, to open the side panel on the current tab.
+3. **Use it:** click the Naha-browser icon in the toolbar, or press `Alt+Shift+N`, to open the side panel on the current tab.
 
 ## 🔧 Build from Source
 
@@ -125,7 +125,7 @@ You can also set a site to **Allow** (go ahead in both modes), **Ask** (ask in b
    - Turn on `Developer mode` (top right).
    - Click `Load unpacked` and choose the `dist` folder.
 
-Then set it up and use it as in the Quick Start. To update, pull the latest source, run `pnpm build` again, and click the reload icon on the Nanobrowser card in the extensions page.
+Then set it up and use it as in the Quick Start. To update, pull the latest source, run `pnpm build` again, and click the reload icon on the Naha-browser card in the extensions page.
 
 ## 🛠️ Development
 
@@ -154,7 +154,7 @@ The layer talks to the page only through Chrome's `chrome.debugger` API, and use
 Contributions of all kinds are welcome:
 
 - **Share prompts and use cases** on our [Discord server](https://discord.gg/NN3ABHggMK).
-- **Give feedback** on how Nanobrowser works for you, on [Discord](https://discord.gg/NN3ABHggMK) or in [GitHub Discussions](https://github.com/nanobrowser/nanobrowser/discussions).
+- **Give feedback** on how Naha-browser works for you, on [Discord](https://discord.gg/NN3ABHggMK) or in [GitHub Discussions](https://github.com/nanobrowser/nanobrowser/discussions).
 - **Contribute code**: read [CONTRIBUTING.md](CONTRIBUTING.md), then open a pull request for a bug fix or a feature. [CONTRIBUTING.md](CONTRIBUTING.md#what-a-pull-request-may-not-change) says which files a pull request may not change; ask for a change to one of them in an issue.
 
 ## 🔒 Security
@@ -169,7 +169,7 @@ If you find a security vulnerability, please **do not** disclose it in public is
 
 ## 👏 Acknowledgments
 
-Nanobrowser builds on other great open-source projects:
+Naha-browser builds on other great open-source projects:
 
 - [Puppeteer](https://github.com/puppeteer/puppeteer)
 - [Vercel AI SDK](https://github.com/vercel/ai)
@@ -180,4 +180,4 @@ Thanks to their creators and contributors.
 
 ## 📄 License
 
-Nanobrowser is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
+Naha-browser is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.

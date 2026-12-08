@@ -11,6 +11,7 @@ import { PermissionsSection } from './PermissionsSection';
 import { ShortcutsSection } from './ShortcutsSection';
 import { SchedulesSection } from './SchedulesSection';
 import { MemorySection } from './MemorySection';
+import { BotsSection } from './BotsSection';
 import { DataSection } from './DataSection';
 import { AboutSection } from './AboutSection';
 import { Logo } from '@src/ui/icons';
@@ -22,6 +23,7 @@ const SECTIONS: Array<{ id: string; label: MessageKey; render: () => JSX.Element
   { id: 'permissions', label: 'settings.nav.permissions', render: () => <PermissionsSection /> },
   { id: 'shortcuts', label: 'settings.nav.shortcuts', render: () => <ShortcutsSection /> },
   { id: 'schedules', label: 'settings.nav.schedules', render: () => <SchedulesSection /> },
+  { id: 'bots', label: 'settings.nav.bots', render: () => <BotsSection /> },
   { id: 'memory', label: 'settings.nav.memory', render: () => <MemorySection /> },
   { id: 'data', label: 'settings.nav.data', render: () => <DataSection /> },
   { id: 'about', label: 'settings.nav.about', render: () => <AboutSection /> },

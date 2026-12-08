@@ -1,4 +1,4 @@
-// Settings → Scheduled tasks: tasks Nanobrowser starts on its own, once or on a repeat. Added by NahaLabs.
+// Settings → Scheduled tasks: tasks Naha-browser starts on its own, once or on a repeat. Added by NahaLabs.
 import { useState } from 'react';
 import { checkSchedule, describeRepeat, MAX_SCHEDULES, newSchedule, nextRunAfter, RUN_NOW, schedulesStorage } from '@src/store/schedules';
 import type { Repeat, Schedule } from '@src/store/schedules';

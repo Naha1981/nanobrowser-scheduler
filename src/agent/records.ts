@@ -15,7 +15,7 @@ import type {
 } from '@src/store/types';
 
 /** The fixed label of a note from the extension. */
-export const NOTE_LABEL = '[Nanobrowser note:';
+export const NOTE_LABEL = '[Naha-browser note:';
 
 /** A note: the extension's own words, in its own part, opened by the label and closed by its bracket. */
 export function note(text: string): string {

@@ -1,5 +1,5 @@
 // Scheduled tasks: a saved task the extension starts on its own, once or on a repeat. Added by NahaLabs on top of
-// Nanobrowser. Stored in chrome.storage.local; the worker's alarms (src/extension/scheduler.ts) start them. The times
+// Naha-browser. Stored in chrome.storage.local; the worker's alarms (src/extension/scheduler.ts) start them. The times
 // are the computer's local time. Nothing here runs a task; it only says when the next run is due.
 import { createStorage } from './storage';
 import { isStartUrl } from './shortcuts';

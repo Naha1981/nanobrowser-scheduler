@@ -1,5 +1,5 @@
 // Shortcuts: saved prompts the user starts with `/`. Each is stored as the text of an Agent Skills file (`SKILL.md`):
-// YAML front matter with `name` and `description`, the Nanobrowser fields under `metadata.nanobrowser`, then the
+// YAML front matter with `name` and `description`, the Naha-browser fields under `metadata.nanobrowser`, then the
 // prompt. Only this module writes the files, so the parser reads the subset it writes: scalars, nested maps by
 // indentation, and quoted strings.
 import { db } from './db';

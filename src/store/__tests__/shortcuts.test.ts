@@ -28,7 +28,7 @@ const full: Shortcut = {
 };
 
 describe('SKILL.md', () => {
-  it('writes the Agent Skills shape with the Nanobrowser fields under metadata', () => {
+  it('writes the Agent Skills shape with the Naha-browser fields under metadata', () => {
     expect(toSkillMd(full)).toBe(
       [
         '---',

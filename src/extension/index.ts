@@ -48,7 +48,7 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, reply) => {
 });
 chrome.alarms?.onAlarm.addListener(() => undefined);
 void runManager.restore().catch(error => console.error('[runs] restore failed', error));
-// An update from the old Nanobrowser: its data is moved on the first start that finds it, whenever that comes.
+// An update from the old Naha-browser: its data is moved on the first start that finds it, whenever that comes.
 void upgradeFromOldVersion().catch(error => console.error('[upgrade] move failed', error));
 // Analytics waits for that move, then applies the old version's choice once; nothing is sent before.
 void analyticsReady();

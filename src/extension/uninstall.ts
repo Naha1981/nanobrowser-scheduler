@@ -1,4 +1,4 @@
-// The page Chrome opens after Nanobrowser is removed: a short Google Form, in English for every language, asking why.
+// The page Chrome opens after Naha-browser is removed: a short Google Form, in English for every language, asking why.
 // Its address carries nothing about the user.
 export const UNINSTALL_FORM =
   'https://docs.google.com/forms/d/e/1FAIpQLSfWb8EUQ3Z0ey7nJ0ekbwuNPtBq_88M_2eZ4IxUQ8JiyyQhXA/viewform';

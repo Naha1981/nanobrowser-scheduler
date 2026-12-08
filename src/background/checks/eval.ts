@@ -205,7 +205,7 @@ async function runOne(
     ms,
     cards: cards.map(c => `${c.answer}: ${c.target}`),
     handovers: host.handovers.length,
-    loopNotes: results.filter(t => /\[Nanobrowser note: you (made the same call|have repeated)/.test(t)).length,
+    loopNotes: results.filter(t => /\[Naha-browser note: you (made the same call|have repeated)/.test(t)).length,
     compactions: branch.filter(e => e.type === 'compaction').length,
     estimate: ratios.length
       ? {
