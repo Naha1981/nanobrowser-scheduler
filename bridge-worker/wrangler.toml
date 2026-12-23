@@ -1,0 +1,9 @@
+name = "naha-browser-bridge"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Jobs and results live in a free Cloudflare database; the key is a Worker secret (BRIDGE_KEY), never in this file.
+[[d1_databases]]
+binding = "DB"
+database_name = "naha-browser-bridge"
+database_id = "REPLACED_AT_DEPLOY"

@@ -1,0 +1,33 @@
+name: Release
+
+# Builds Naha-browser from source and attaches the extension zip to a release. Runs when a version tag is pushed, so a
+# release never depends on one computer's build.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm zip
+      - name: Attach the zip
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist-zip/*.zip
+      - name: Name the asset for the download link
+        run: |
+          gh release upload "${GITHUB_REF_NAME}" dist-zip/*.zip --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

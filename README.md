@@ -181,3 +181,35 @@ Thanks to their creators and contributors.
 ## 📄 License
 
 Naha-browser is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
+
+## Control bridge: jobs from Instinct, run in this browser
+
+Naha-browser can stay alert for jobs from Instinct and run them here, in the browser that is already signed in to
+everything. It is off until it is connected.
+
+- **The queue** is a free Cloudflare Worker with a D1 database (`bridge-worker/`). It carries the instruction, the
+  status, the answer and one screenshot, and nothing else: no accounts, cookies or passwords ever leave this computer.
+- **The key** is one long random string, made once. It is set as the Worker's `BRIDGE_KEY` secret and pasted into the
+  popup. Every route but `/health` needs it, so a stranger can neither queue a job nor read one.
+- **Staying alert**: while Chrome is open the extension asks for a job every few seconds, and a Chrome alarm keeps it
+  looking across sleep, restarts and dropped networks. A job queued while the browser was away is waiting when it
+  comes back.
+- **Tab steps by name**: a job may ask for `open`, `switch`, `close` or `read` directly, with no model involved.
+  Anything else runs through the agent.
+- **The hard stop**: Ask mode is kept. Before anything spends, sends, deletes or changes an account the run stops on a
+  card and waits for a yes in the popup or the side panel.
+- **At a glance**: the popup and the toolbar badge show connected, waiting, working or needs-you, and the last job.
+
+Queue routes (all but `/health` need `Authorization: Bearer <key>`):
+
+| Route | What it does |
+| --- | --- |
+| `POST /jobs` | queue a job: `{instruction, startUrl?, action?, mode?, label?}` |
+| `GET /jobs/next` | the extension's poll: claims the oldest waiting job, or `204` |
+| `POST /jobs/:id/result` | `{status, answer?, error?, screenshot?, approval?}` |
+| `GET /jobs/:id` | status, answer and a screenshot link |
+| `GET /jobs/:id/screenshot` | the picture (a signed link needs no key) |
+| `POST /jobs/:id/cancel` | take a job back |
+
+`fixtures/bridge-proof.mjs` runs the proof: a real Chrome with the built extension, a job queued on the live queue, and
+the answer and screenshot coming back.

@@ -4,6 +4,7 @@ import { addFirstShortcuts } from './first-run';
 import { listenForPanels } from './panel-port';
 import { RunManager } from './run-manager';
 import { listenForSchedules } from './scheduler';
+import { listenForBridge } from './bridge';
 import { listenForSelections } from './selection';
 import { upgradeFromOldVersion } from './upgrade';
 import { analyticsReady, listenForSwitches, recordInstall } from './analytics';
@@ -16,6 +17,8 @@ export const runManager = new RunManager();
 listenForPanels(runManager);
 listenForSelections(runManager);
 listenForSchedules(runManager);
+// The control bridge: jobs from Instinct, run in this Chrome.
+listenForBridge(runManager);
 // The watchdog alarm only wakes the worker; starting it is what restores an unfinished run.
 // The welcome page and the first shortcut on install. Unattended check builds are installed on every run, so they
 // skip both.
